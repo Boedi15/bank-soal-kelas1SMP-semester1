@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal PKN Kelas 7 Semester 1 (Kurikulum Merdeka)</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --answered: #3b82f6;
+            --answered-bg: #dbeafe;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        /* Kolom Utama Soal */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Panel Samping Tetap (Sticky) */
+        .sidebar-panel {
+            width: 320px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 95px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border);
+            max-height: calc(100vh - 115px);
+            overflow-y: auto;
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            margin-bottom: 1rem;
+            background: #f8fafc;
+            padding: 0.65rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+            border: 1px solid #cbd5e1;
+        }
+
+        .dot.unanswered { background: #ffffff; }
+        .dot.answered { background: var(--answered); border-color: var(--answered); }
+        .dot.correct { background: var(--success); border-color: var(--success); }
+        .dot.wrong { background: var(--danger); border-color: var(--danger); }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.45rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .nav-btn {
+            aspect-ratio: 1;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--text-main);
+        }
+
+        .nav-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn.answered {
+            background: var(--answered);
+            color: white;
+            border-color: var(--answered);
+        }
+
+        .nav-btn.correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .nav-btn.wrong {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .stats-summary {
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .stats-summary div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-reset {
+            background: #0f172a;
+            color: white;
+            display: none;
+        }
+
+        .btn-reset:hover {
+            background: #334155;
+        }
+
+        /* Kartu Hasil Nilai */
+        .score-banner {
+            display: none;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .score-banner.show {
+            display: flex;
+        }
+
+        .score-box {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 1rem 1.75rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .score-box .score-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #38bdf8;
+            line-height: 1.1;
+        }
+
+        /* Kartu Pertanyaan */
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border);
+            scroll-margin-top: 100px;
+        }
+
+        .question-card.card-correct {
+            border-left: 5px solid var(--success);
+        }
+
+        .question-card.card-wrong {
+            border-left: 5px solid var(--danger);
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.85rem;
+        }
+
+        .q-badge {
+            background: #e0e7ff;
+            color: #1e40af;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+        }
+
+        .q-topic {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stimulus-box {
+            background: #f8fafc;
+            border-left: 4px solid #64748b;
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+
+        .stimulus-box table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            background: white;
+        }
+
+        .stimulus-box th, .stimulus-box td {
+            border: 1px solid #cbd5e1;
+            padding: 0.45rem 0.6rem;
+            text-align: left;
+        }
+
+        .stimulus-box th {
+            background: #e2e8f0;
+        }
+
+        .q-text {
+            font-weight: 600;
+            font-size: 1.02rem;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-size: 0.95rem;
+        }
+
+        .option-label:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .option-label input[type="radio"] {
+            margin-top: 0.25rem;
+            accent-color: var(--primary);
+            transform: scale(1.15);
+        }
+
+        .option-label.opt-selected {
+            background: var(--answered-bg);
+            border-color: var(--answered);
+        }
+
+        .option-label.opt-correct {
+            background: var(--success-bg) !important;
+            border-color: var(--success) !important;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .option-label.opt-wrong {
+            background: var(--danger-bg) !important;
+            border-color: var(--danger) !important;
+            color: #7f1d1d;
+        }
+
+        .explanation-box {
+            display: none;
+            margin-top: 1.1rem;
+            padding: 1rem 1.15rem;
+            border-radius: 8px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            font-size: 0.92rem;
+            color: #166534;
+        }
+
+        .explanation-box.wrong-exp {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar-panel {
+                width: 100%;
+                position: static;
+                max-height: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>Asesmen Sumatif PKN — Kelas 7 (SMP) Semester 1</h1>
+        <p>Kurikulum Merdeka • Berbasis Kisi-Kisi Resmi (50 Soal Pilihan Ganda)</p>
+    </div>
+    <div id="header-status" style="font-size: 0.9rem; font-weight: 600; background: rgba(255,255,255,0.15); padding: 0.4rem 0.9rem; border-radius: 20px;">
+        Terjawab: 0 / 50
+    </div>
+</header>
+
+<div class="container">
+    <!-- Area Utama Soal -->
+    <main class="main-content">
+        <div id="score-banner" class="score-banner">
+            <div>
+                <h2 style="font-size: 1.4rem; margin-bottom: 0.3rem;">Hasil Evaluasi Belajar PKN</h2>
+                <p id="score-detail" style="color: #cbd5e1; font-size: 0.95rem;">Benar: 0 | Salah: 0 | Kosong: 0</p>
+                <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 0.3rem;">Silakan gulir ke bawah untuk membaca kunci jawaban dan pembahasan lengkap setiap nomor.</p>
+            </div>
+            <div class="score-box">
+                <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #cbd5e1;">Nilai Akhir</div>
+                <div id="final-score" class="score-num">0</div>
+            </div>
+        </div>
+
+        <div id="quiz-container"></div>
+    </main>
+
+    <!-- Panel Samping Navigasi Soal (Sticky / Tidak Bergeser saat Scroll) -->
+    <aside class="sidebar-panel">
+        <div class="sidebar-title">
+            <span>Panel Navigasi Soal</span>
+            <span id="panel-progress" style="font-size: 0.8rem; color: var(--primary);">0/50</span>
+        </div>
+
+        <div class="legend" id="legend-before">
+            <div class="legend-item"><span class="dot unanswered"></span> Belum dijawab</div>
+            <div class="legend-item"><span class="dot answered"></span> Sudah dijawab</div>
+        </div>
+
+        <div class="legend" id="legend-after" style="display: none;">
+            <div class="legend-item"><span class="dot correct"></span> Jawaban Benar</div>
+            <div class="legend-item"><span class="dot wrong"></span> Salah / Kosong</div>
+        </div>
+
+        <div class="nav-grid" id="nav-grid"></div>
+
+        <div class="stats-summary">
+            <div><span>Total Soal:</span><strong>50 Soal</strong></div>
+            <div><span>Sudah Dikerjakan:</span><strong id="stat-answered" style="color: var(--primary);">0</strong></div>
+            <div><span>Belum Dikerjakan:</span><strong id="stat-unanswered" style="color: var(--text-muted);">50</strong></div>
+            <div id="row-wrong" style="display: none;"><span>Jawaban Salah:</span><strong id="stat-wrong" style="color: var(--danger);">0</strong></div>
+        </div>
+
+        <button id="btn-submit" class="btn-action btn-submit" onclick="submitQuiz()">Selesai &amp; Lihat Nilai</button>
+        <button id="btn-reset" class="btn-action btn-reset" onclick="resetAndShuffle()">Ulangi &amp; Acak Soal Lagi</button>
+    </aside>
+</div>
+
+<script>
+const questionBank = [
+    // BAB 1: SEJARAH KELAHIRAN PANCASILA (Indikator 1 - 15 & 22 - 24)
+    {
+        topic: "Sejarah Kelahiran Pancasila",
+        stimulus: "<strong>Teks BPUPKI:</strong> Menjelang akhir tahun 1944, posisi Jepang dalam Perang Asia Timur Raya semakin terdesak oleh pasukan Sekutu. Untuk menarik simpati dan mempertahankan dukungan rakyat Indonesia agar tetap membantu Jepang, pada tanggal 1 Maret 1945 Letnan Jenderal Kumakichi Harada mengumumkan pembentukan <em>Dokuritsu Junbi Cosakai</em> (BPUPKI).",
+        question: "Berdasarkan teks di atas, alasan utama pemerintah pendudukan Jepang membentuk BPUPKI adalah...",
+        options: [
+            "Menyerahkan kedaulatan penuh kepada rakyat Indonesia secara sukarela",
+            "Menarik simpati dan mempertahankan dukungan rakyat Indonesia karena Jepang terdesak dalam perang",
+            "Memenuhi tuntutan Perserikatan Bangsa-Bangsa agar menghapus penjajahan di Asia",
+            "Membantu Indonesia menyusun undang-undang dasar agar segera menjadi negara persemakmuran"
+        ],
+        answer: 1,
+        explanation: "Jepang membentuk BPUPKI pada 1 Maret 1945 sebagai strategi politik untuk menarik simpati dan mempertahankan dukungan rakyat Indonesia setelah posisi Jepang semakin terdesak oleh Sekutu."
+    },
+    {
+        topic: "Sejarah Kelahiran Pancasila",
+        stimulus: "<strong>Teks BPUPKI:</strong> Pada pembukaan sidang pertama BPUPKI tanggal 29 Mei 1945, Ketua BPUPKI dr. K.R.T. Radjiman Wedyodiningrat mengajukan satu pertanyaan mendasar kepada seluruh peserta sidang: <em>'Apa dasar negara Indonesia yang akan kita bentuk ini?'</em>",
+        question: "Kesimpulan paling mendasar dari pertanyaan yang diajukan oleh dr. Radjiman Wedyodiningrat tersebut adalah...",
+        options: [
+            "Indonesia harus segera memilih presiden dan wakil presiden sebelum merdeka",
+            "Sebuah negara merdeka memerlukan fondasi atau landasan filosofis yang kokoh sebelum berdiri",
+            "Bentuk negara Indonesia harus ditentukan melalui pemungutan suara rakyat",
+            "Jepang meminta Indonesia segera memiliki tentara nasional yang kuat"
+        ],
+        answer: 1,
+        explanation: "Pertanyaan dr. Radjiman menegaskan bahwa sebelum mendirikan negara merdeka, para pendiri bangsa harus menyepakati fondasi atau dasar negara yang menjadi pedoman penyelenggaraan negara."
+    },
+    {
+        topic: "Sejarah Kelahiran Pancasila",
+        stimulus: "<strong>Teks BPUPKI:</strong> Anggota BPUPKI terdiri atas 67 orang tokoh bangsa yang berasal dari berbagai daerah di Nusantara, beragam suku, agama, serta latar belakang pemikiran (golongan nasionalis dan golongan agamis/Islam).",
+        question: "Pengaruh positif dari keberagaman latar belakang anggota BPUPKI terhadap proses perumusan dasar negara adalah...",
+        options: [
+            "Menghasilkan dasar negara yang mampu mewakili kepentingan seluruh rakyat Indonesia secara adil",
+            "Membuat sidang berlangsung singkat karena semua anggota memiliki pemikiran yang seragam",
+            "Menghasilkan keputusan yang hanya menguntungkan kelompok mayoritas di Pulau Jawa",
+            "Menghambat tercapainya kemerdekaan karena setiap golongan menolak berdialog"
+        ],
+        answer: 0,
+        explanation: "Keberagaman latar belakang anggota BPUPKI membuat setiap aspirasi dari berbagai golongan dan daerah terwakili, sehingga rumusan dasar negara yang dihasilkan bersifat inklusif dan diterima seluruh bangsa."
+    },
+    {
+        topic: "Perumusan Dasar Negara",
+        stimulus: "<strong>Tabel Usulan Dasar Negara (Sidang BPUPKI I):</strong><table><tr><th>Tokoh</th><th>Inti Gagasan yang Diusulkan</th></tr><tr><td>Moh. Yamin (29 Mei 1945)</td><td>Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, Kesejahteraan Rakyat</td></tr><tr><td>Soepomo (31 Mei 1945)</td><td>Persatuan, Kekeluargaan, Keseimbangan Lahir dan Batin, Musyawarah, Keadilan Rakyat</td></tr><tr><td>Ir. Soekarno (1 Juni 1945)</td><td>Kebangsaan Indonesia, Internasionalisme/Perikemanusiaan, Mufakat/Demokrasi, Kesejahteraan Sosial, Ketuhanan yang Berkebudayaan</td></tr></table>",
+        question: "Berdasarkan tabel usulan ketiga tokoh di atas, kesamaan gagasan utama yang terdapat pada seluruh usulan tersebut adalah...",
+        options: [
+            "Penekanan pada nilai kebangsaan/persatuan, kemanusiaan, musyawarah/kerakyatan, dan keadilan/kesejahteraan",
+            "Keinginan untuk membentuk negara serikat yang terbagi menjadi beberapa negara bagian",
+            "Penerapan sistem ekonomi liberal yang bebas dari campur tangan pemerintah",
+            "Pengutamaan kepentingan golongan tertentu sebagai pemimpin utama negara"
+        ],
+        answer: 0,
+        explanation: "Meskipun urutan dan istilahnya berbeda, usulan Moh. Yamin, Soepomo, dan Ir. Soekarno memiliki benang merah nilai yang sama, yakni kebangsaan/persatuan, kemanusiaan, kerakyatan/musyawarah, serta keadilan/kesejahteraan sosial."
+    },
+    {
+        topic: "Perumusan Dasar Negara",
+        stimulus: "<strong>Tabel Usulan Dasar Negara:</strong> Dalam pidatonya pada 31 Mei 1945, Mr. Soepomo mengusulkan paham negara integralistik yang menekankan prinsip <em>persatuan</em> dan <em>kekeluargaan</em>.",
+        question: "Makna gagasan persatuan dan kekeluargaan menurut Mr. Soepomo dalam konteks kehidupan bernegara adalah...",
+        options: [
+            "Negara menyatu dengan seluruh rakyatnya dan mengatasi semua paham golongan maupun perseorangan",
+            "Negara hanya dipimpin oleh satu keluarga kerajaan secara turun-temurun",
+            "Setiap daerah bebas memisahkan diri apabila tidak setuju dengan kebijakan pusat",
+            "Pemerintah membiarkan rakyat bersaing bebas tanpa perlindungan hukum"
+        ],
+        answer: 0,
+        explanation: "Menurut Soepomo, asas persatuan dan kekeluargaan berarti negara bukan untuk menjamin kepentingan satu golongan atau perseorangan saja, melainkan menjamin kepentingan seluruh rakyat sebagai satu kesatuan keluarga besar."
+    },
+    {
+        topic: "Perumusan Dasar Negara",
+        stimulus: "<strong>Peristiwa 1 Juni 1945:</strong> Pada hari terakhir sidang pertama BPUPKI, Ir. Soekarno menyampaikan pidato tanpa teks mengenai lima prinsip dasar negara yang kemudian beliau namai <em>Pancasila</em> atas saran seorang ahli bahasa.",
+        question: "Alasan utama tanggal 1 Juni 1945 ditetapkan dan diperingati sebagai Hari Lahir Pancasila adalah...",
+        options: [
+            "Pada tanggal tersebut istilah 'Pancasila' sebagai nama dasar negara pertama kali diperkenalkan oleh Ir. Soekarno",
+            "Pada tanggal tersebut UUD NRI Tahun 1945 disahkan secara resmi oleh PPKI",
+            "Pada tanggal tersebut teks Proklamasi Kemerdekaan Indonesia dibacakan",
+            "Pada tanggal tersebut Piagam Jakarta ditandatangani oleh Panitia Sembilan"
+        ],
+        answer: 0,
+        explanation: "Tanggal 1 Juni 1945 menjadi rujukan Hari Lahir Pancasila karena pada hari itulah Ir. Soekarno pertama kali mengemukakan konsep dasar negara lima sila sekaligus menamakannya 'Pancasila'."
+    },
+    {
+        topic: "Piagam Jakarta",
+        stimulus: "<strong>Teks Piagam Jakarta:</strong> Untuk menjembatani perbedaan pandangan antara golongan nasionalis dan golongan Islam setelah sidang pertama BPUPKI, dibentuklah Panitia Sembilan yang beranggotakan 5 tokoh golongan nasionalis dan 4 tokoh golongan Islam.",
+        question: "Makna dari komposisi sembilan tokoh yang berasal dari dua golongan besar dalam Panitia Sembilan adalah...",
+        options: [
+            "Wujud nyata semangat kompromi, kebersamaan, dan musyawarah untuk mencari titik temu demi persatuan bangsa",
+            "Upaya untuk menyingkirkan tokoh-tokoh dari luar Pulau Jawa dalam pemerintahan",
+            "Bukti bahwa golongan nasionalis dan golongan Islam tidak pernah bisa bekerja sama",
+            "Pembagian kekuasaan menteri sebelum Indonesia memproklamasikan kemerdekaan"
+        ],
+        answer: 0,
+        explanation: "Komposisi Panitia Sembilan mencerminkan kearifan para pendiri bangsa untuk duduk bersama bermusyawarah demi mencari jalan tengah yang mempersatukan seluruh elemen bangsa."
+    },
+    {
+        topic: "Piagam Jakarta",
+        stimulus: "<strong>Teks Piagam Jakarta:</strong> Pada tanggal 22 Juni 1945, Panitia Sembilan berhasil menyepakati rancangan pembukaan hukum dasar yang dikenal sebagai <em>Piagam Jakarta (Jakarta Charter)</em>. Sila pertama di dalamnya berbunyi: <em>'Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya.'</em>",
+        question: "Perbedaan mendasar antara rumusan sila pertama dalam Piagam Jakarta dengan sila pertama Pancasila yang sah saat ini adalah...",
+        options: [
+            "Tujuh kata 'dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya' diubah menjadi 'Yang Maha Esa'",
+            "Kata 'Ketuhanan' dihapus dan digantikan sepenuhnya dengan kata 'Kemanusiaan'",
+            "Sila pertama dipindahkan urutannya menjadi sila kelima dalam Pembukaan UUD 1945",
+            "Rumusan Piagam Jakarta berlaku untuk seluruh dunia, sedangkan Pancasila hanya untuk Pulau Jawa"
+        ],
+        answer: 0,
+        explanation: "Tujuh kata setelah kata 'Ketuhanan' dalam Piagam Jakarta diubah menjadi 'Ketuhanan Yang Maha Esa' pada sidang PPKI tanggal 18 Agustus 1945 demi menjaga persatuan bangsa yang majemuk."
+    },
+    {
+        topic: "Piagam Jakarta",
+        stimulus: "<strong>Teks Piagam Jakarta:</strong> Piagam Jakarta disusun pada masa reses antara sidang pertama dan sidang kedua BPUPKI oleh Panitia Sembilan.",
+        question: "Kedudukan Piagam Jakarta dalam sejarah perumusan Pancasila adalah sebagai...",
+        options: [
+            "Rancangan mukadimah (pembukaan) hukum dasar yang memuat rumusan awal sila-sila Pancasila sebelum disahkan PPKI",
+            "Undang-undang dasar sementara yang digunakan Indonesia setelah kembali ke NKRI tahun 1950",
+            "Perjanjian damai antara Indonesia dan Belanda setelah Agresi Militer II",
+            "Dekrit presiden untuk membubarkan badan konstituante hasil pemilu 1955"
+        ],
+        answer: 0,
+        explanation: "Piagam Jakarta merupakan naskah rancangan pembukaan UUD yang di dalamnya terdapat rumusan dasar negara Pancasila sebelum mengalami penyempurnaan pada 18 Agustus 1945."
+    },
+    {
+        topic: "Penetapan Pancasila (Sidang PPKI)",
+        stimulus: "<strong>Teks Sidang PPKI:</strong> Menjelang sidang PPKI tanggal 18 Agustus 1945, Drs. Mohammad Hatta menyampaikan pesan dari wakil masyarakat Indonesia bagian Timur yang berkeberatan dengan tujuh kata pada sila pertama Piagam Jakarta. Tokoh-tokoh Islam seperti Ki Bagus Hadikusumo, K.H. Wahid Hasyim, Kasman Singodimedjo, dan Teuku Moh. Hasan dengan lapang dada menyetujui perubahan tersebut.",
+        question: "Sikap para tokoh Islam yang menyetujui penghapusan tujuh kata pada sila pertama tersebut menunjukkan nilai luhur berupa...",
+        options: [
+            "Mengutamakan persatuan dan keutuhan bangsa di atas kepentingan golongan sendiri",
+            "Ketidakpedulian terhadap ajaran agama yang mereka yakini",
+            "Rasa takut terhadap ancaman militer dari negara-negara Sekutu",
+            "Keinginan untuk mendapatkan jabatan strategis dalam kabinet pertama"
+        ],
+        answer: 0,
+        explanation: "Para tokoh Islam menunjukkan jiwa kenegarawanan yang luar biasa dengan rela berkorban demi mencegah perpecahan bangsa yang baru saja merdeka."
+    },
+    {
+        topic: "Penetapan Pancasila (Sidang PPKI)",
+        stimulus: "<strong>Teks Sidang PPKI:</strong> Setelah melalui musyawarah yang singkat namun mendalam sebelum sidang PPKI dimulai, disepakati bahwa sila pertama Pancasila berbunyi <em>'Ketuhanan Yang Maha Esa'</em>.",
+        question: "Alasan rumusan 'Ketuhanan Yang Maha Esa' sangat tepat dijadikan sebagai sila pertama Pancasila adalah...",
+        options: [
+            "Mencerminkan bangsa Indonesia sebagai bangsa yang religius sekaligus menjamin kebebasan seluruh pemeluk agama yang beragam",
+            "Mewajibkan seluruh warga negara memeluk satu agama yang sama",
+            "Memisahkan urusan agama sepenuhnya dari nilai-nilai moral dalam bernegara",
+            "Hanya mengakomodasi kepercayaan tradisional tanpa mengakui agama-agama besar"
+        ],
+        answer: 0,
+        explanation: "Rumusan 'Ketuhanan Yang Maha Esa' bersifat universal, mengakui nilai ketuhanan bagi semua umat beragama di Indonesia tanpa diskriminasi."
+    },
+    {
+        topic: "Teladan Perumus Pancasila",
+        stimulus: "<strong>Penerapan Nilai Sidang PPKI:</strong> Kelompok belajar Rina sedang berdiskusi menentukan topik proyek PKN. Anggota kelompok yang berasal dari latar belakang berbeda saling berdebat mempertahankan usulannya masing-masing hingga suasana menjadi tegang.",
+        question: "Tindakan yang paling tepat diterapkan Rina dan teman-temannya berdasarkan teladan para perumus Pancasila pada sidang PPKI adalah...",
+        options: [
+            "Bermusyawarah dengan kepala dingin dan mau berkompromi demi menjaga kekompakan kelompok",
+            "Membiarkan ketua kelompok memutuskan sepihak tanpa mendengar pendapat anggota lain",
+            "Membubarkan kelompok belajar dan mengerjakan tugas secara individu",
+            "Memaksakan pendapat mayoritas sambil mengejek usulan anggota yang berbeda"
+        ],
+        answer: 0,
+        explanation: "Teladan para perumus Pancasila mengajarkan bahwa perbedaan pendapat harus diselesaikan melalui musyawarah, tenggang rasa, dan kesediaan berkompromi demi tujuan bersama."
+    },
+    {
+        topic: "Linimasa Kelahiran Pancasila",
+        stimulus: "<strong>Tabel Garis Waktu Perumusan Pancasila:</strong><table><tr><th>Tanggal</th><th>Peristiwa Penting</th></tr><tr><td>29 Mei – 1 Juni 1945</td><td>Sidang Pertama BPUPKI membahas dasar negara</td></tr><tr><td>22 Juni 1945</td><td>Panitia Sembilan merumuskan Piagam Jakarta</td></tr><tr><td>10 – 17 Juli 1945</td><td>Sidang Kedua BPUPKI membahas rancangan UUD</td></tr><tr><td>18 Agustus 1945</td><td>Sidang PPKI mengesahkan UUD 1945 dan Pancasila</td></tr></table>",
+        question: "Hubungan antara sidang pertama BPUPKI (29 Mei–1 Juni 1945) dengan penyusunan Piagam Jakarta (22 Juni 1945) berdasarkan garis waktu di atas adalah...",
+        options: [
+            "Piagam Jakarta disusun untuk merumuskan dan menyelaraskan berbagai usulan dasar negara yang muncul pada sidang pertama BPUPKI",
+            "Piagam Jakarta dibuat untuk membatalkan seluruh hasil sidang pertama BPUPKI",
+            "Sidang pertama BPUPKI dilaksanakan untuk mengesahkan isi Piagam Jakarta",
+            "Keduanya membahas pembagian wilayah provinsi Indonesia setelah kemerdekaan"
+        ],
+        answer: 0,
+        explanation: "Pada sidang pertama BPUPKI muncul beragam usulan dasar negara, sehingga dibentuk Panitia Sembilan untuk merumuskan titik temunya dalam bentuk Piagam Jakarta pada 22 Juni 1945."
+    },
+    {
+        topic: "Linimasa Kelahiran Pancasila",
+        stimulus: "<strong>Tabel Garis Waktu:</strong> Proklamasi Kemerdekaan Indonesia dikumandangkan pada tanggal 17 Agustus 1945, dan keesokan harinya pada tanggal 18 Agustus 1945, PPKI mengesahkan UUD 1945 yang memuat Pancasila di dalam Pembukaannya.",
+        question: "Makna penting dari pengesahan Pancasila tepat sehari setelah Proklamasi Kemerdekaan adalah...",
+        options: [
+            "Bangsa Indonesia segera memiliki dasar negara dan pedoman hukum yang sah sehingga negara dapat berjalan secara berdaulat",
+            "Menunjukkan bahwa Pancasila baru dipikirkan setelah proklamasi dibacakan",
+            "Membuktikan bahwa PPKI bekerja di bawah tekanan tentara Sekutu yang sudah mendarat",
+            "Menandakan berakhirnya seluruh perjuangan mempertahankan kemerdekaan Indonesia"
+        ],
+        answer: 0,
+        explanation: "Pengesahan pada 18 Agustus 1945 menegaskan kesigapan para pendiri bangsa melengkapi syarat berdirinya negara berdaulat, yakni memiliki konstitusi dan dasar negara yang sah."
+    },
+    {
+        topic: "Linimasa Kelahiran Pancasila",
+        stimulus: "<strong>Tabel Garis Waktu Perumusan Pancasila:</strong> Rangkaian peristiwa mulai dari 29 Mei 1945, 1 Juni 1945, 22 Juni 1945, hingga 18 Agustus 1945 merupakan satu kesatuan sejarah yang tidak terpisahkan.",
+        question: "Kesimpulan yang paling tepat mengenai proses lahirnya Pancasila berdasarkan garis waktu sejarah adalah...",
+        options: [
+            "Pancasila lahir melalui proses sejarah yang bertahap, mulai dari tahap perumusan gagasan, penyepakatan rancangan, hingga pengesahan resmi",
+            "Pancasila merupakan hasil pemikiran satu orang tokoh saja tanpa melibatkan diskusi dengan tokoh lain",
+            "Pancasila disusun secara tergesa-gesa dalam waktu satu malam menjelang proklamasi",
+            "Pancasila diadopsi langsung dari konstitusi negara lain tanpa penyesuaian dengan budaya Indonesia"
+        ],
+        answer: 0,
+        explanation: "Proses lahirnya Pancasila merupakan satu kesatuan rangkaian: 1 Juni sebagai pencetusan istilah/gagasan, 22 Juni sebagai perumusan Piagam Jakarta, dan 18 Agustus sebagai pengesahan final."
+    },
+
+    // BAB 2: PANCASILA SEBAGAI DASAR NEGARA & SEMANGAT MUSYAWARAH (Indikator 16 - 24)
+    {
+        topic: "Semangat Musyawarah",
+        stimulus: "<strong>Kasus 1 (Tema Pentas Seni):</strong> OSIS SMP Merdeka mengadakan rapat untuk menentukan tema pentas seni sekolah. Sebagian pengurus mengusulkan tema budaya tradisional, sementara sebagian lainnya mengusulkan tema musik modern.",
+        question: "Sikap yang mencerminkan semangat musyawarah para perumus Pancasila dalam situasi rapat OSIS tersebut adalah...",
+        options: [
+            "Menggabungkan kedua usulan menjadi pentas seni kolaborasi budaya tradisional dan modern melalui kesepakatan bersama",
+            "Ketua OSIS langsung memutuskan tema musik modern karena merupakan selera pribadinya",
+            "Kelompok yang kalah jumlah suara keluar dari ruangan rapat sebagai bentuk protes",
+            "Menunda acara pentas seni hingga tahun depan agar tidak terjadi perbedaan pendapat"
+        ],
+        answer: 0,
+        explanation: "Mengakomodasi kedua aspirasi melalui titik temu (kolaborasi) merupakan wujud nyata semangat musyawarah mufakat seperti yang dicontohkan para pendiri bangsa."
+    },
+    {
+        topic: "Semangat Musyawarah",
+        stimulus: "<strong>Kasus 1 (Tema Pentas Seni):</strong> Dalam rapat penentuan tema pentas seni kelas 7B, Andi merasa usulannya paling bagus. Ketika teman-teman lain memberikan kritik membangun terhadap usulannya, Andi marah dan mengancam tidak akan ikut berpartisipasi jika usulannya ditolak.",
+        question: "Berdasarkan kasus tersebut, sikap Andi bertentangan dengan semangat para perumus Pancasila karena...",
+        options: [
+            "Mengedepankan ego pribadi dan menolak menghargai pendapat orang lain dalam musyawarah",
+            "Terlalu aktif memberikan ide kreatif untuk kemajuan kelasnya",
+            "Berani menyampaikan pendapat di depan forum resmi kelas",
+            "Menginginkan acara pentas seni kelas berjalan dengan meriah"
+        ],
+        answer: 0,
+        explanation: "Para perumus Pancasila menjunjung tinggi sikap rendah hati, menghargai perbedaan pendapat, dan tidak memaksakan kehendak pribadi."
+    },
+    {
+        topic: "Semangat Musyawarah",
+        stimulus: "<strong>Kasus 1 (Tema Pentas Seni):</strong> Setelah melalui diskusi panjang, rapat kelas akhirnya menyepakati tema 'Nusantara Berkreasi'. Usulan Siti sebelumnya tidak terpilih sebagai tema utama.",
+        question: "Evaluasi sikap terbaik yang seharusnya dilakukan Siti dalam menerima keputusan bersama tersebut adalah...",
+        options: [
+            "Menerima hasil keputusan dengan lapang dada dan ikut menyukseskan pelaksanaannya dengan penuh tanggung jawab",
+            "Menerima keputusan di depan forum, tetapi mengajak teman dekatnya untuk tidak membantu persiapan acara",
+            "Terus mempermasalahkan hasil rapat di grup percakapan kelas agar rapat diulang",
+            "Hanya mau membantu jika tugas yang diberikan sesuai dengan keinginannya sendiri"
+        ],
+        answer: 0,
+        explanation: "Prinsip utama demokrasi Pancasila adalah menerima keputusan musyawarah dengan ikhlas dan melaksanakannya dengan penuh tanggung jawab meskipun usulan pribadi tidak terpilih."
+    },
+    {
+        topic: "Kedudukan Pancasila",
+        stimulus: "<strong>Teks Kedudukan Pancasila:</strong> Pancasila berkedudukan sebagai dasar negara Republik Indonesia. Dalam tata urutan peraturan perundang-undangan di Indonesia (UU No. 12 Tahun 2011), Pancasila ditempatkan sebagai sumber dari segala sumber hukum negara.",
+        question: "Alasan Pancasila disebut sebagai sumber dari segala sumber hukum di Indonesia adalah...",
+        options: [
+            "Semua peraturan perundang-undangan yang berlaku tidak boleh bertentangan dengan nilai-nilai Pancasila",
+            "Pancasila merupakan kumpulan pasal-pasal hukum pidana yang mengatur hukuman penjara",
+            "Presiden dapat mengubah sila-sila Pancasila setiap kali membuat undang-undang baru",
+            "Hukum adat dan peraturan daerah memiliki kedudukan lebih tinggi daripada Pancasila"
+        ],
+        answer: 0,
+        explanation: "Sebagai sumber dari segala sumber hukum, Pancasila menjadi tolok ukur dan sumber nilai bagi pembentukan seluruh peraturan perundang-undangan dari tingkat pusat hingga daerah."
+    },
+    {
+        topic: "Kedudukan Pancasila",
+        stimulus: "<strong>Teks Kedudukan Pancasila:</strong> Sebuah pemerintah daerah menerbitkan rancangan peraturan yang membatasi hak warga pendatang dari suku tertentu untuk mengakses fasilitas pelayanan kesehatan umum di daerah tersebut.",
+        question: "Rancangan peraturan daerah tersebut harus dibatalkan karena bertentangan dengan nilai-nilai Pancasila, khususnya sila...",
+        options: [
+            "Kemanusiaan yang Adil dan Beradab serta Persatuan Indonesia",
+            "Ketuhanan Yang Maha Esa saja",
+            "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan saja",
+            "Keadilan Sosial khusus bagi penduduk asli daerah tersebut"
+        ],
+        answer: 0,
+        explanation: "Tindakan diskriminatif berdasarkan suku melanggar harkat dan martabat manusia (Sila ke-2) serta mengancam persatuan bangsa (Sila ke-3), serta melanggar keadilan sosial (Sila ke-5)."
+    },
+    {
+        topic: "Kedudukan Pancasila",
+        stimulus: "<strong>Teks Kedudukan Pancasila:</strong> Rumusan Pancasila yang sah dan mengikat secara hukum tercantum dalam alinea keempat Pembukaan Undang-Undang Dasar Negara Republik Indonesia Tahun 1945.",
+        question: "Alasan pentingnya pencantuman rumusan Pancasila di dalam Pembukaan UUD NRI Tahun 1945 adalah...",
+        options: [
+            "Memberikan kekuatan hukum yang tetap sehingga Pancasila tidak dapat diubah tanpa mengubah hakikat negara Indonesia",
+            "Agar teks Pembukaan UUD 1945 terlihat lebih panjang dan lengkap",
+            "Supaya sila-sila Pancasila mudah diamendemen oleh MPR setiap lima tahun sekali",
+            "Karena Pancasila hanya berlaku bagi pejabat pemerintahan pusat"
+        ],
+        answer: 0,
+        explanation: "Pembukaan UUD 1945 merupakan pokok kaidah negara yang fundamental (<em>staatsfundamentalnorm</em>). Mencantumkan Pancasila di dalamnya menjamin kelestarian Pancasila selama NKRI berdiri."
+    },
+    {
+        topic: "Hari Lahir Pancasila",
+        stimulus: "<strong>Kasus 2 (Perdebatan Hari Lahir Pancasila):</strong> Dalam diskusi kelas, Bima berpendapat bahwa Pancasila baru lahir pada 18 Agustus 1945, sedangkan Sari berpendapat bahwa 1 Juni, 22 Juni, dan 18 Agustus 1945 merupakan satu kesatuan rangkaian proses lahirnya Pancasila.",
+        question: "Evaluasi pendapat yang paling tepat dan bijaksana mengenai proses lahirnya Pancasila adalah...",
+        options: [
+            "Pendapat Sari lebih tepat karena ketiga tanggal tersebut merupakan tahapan berkesinambungan dari pencetusan, perumusan, hingga pengesahan",
+            "Pendapat Bima mutlak benar karena peristiwa sebelum 18 Agustus 1945 tidak memiliki nilai sejarah",
+            "Keduanya salah karena Pancasila baru lahir setelah pengakuan kedaulatan tahun 1949",
+            "Tanggal 22 Juni 1945 tidak memiliki kaitan sama sekali dengan Pancasila saat ini"
+        ],
+        answer: 0,
+        explanation: "Sejarah kelahiran Pancasila adalah satu rangkaian proses yang utuh: 1 Juni 1945 (pencetusan gagasan/nama), 22 Juni 1945 (perumusan Piagam Jakarta), dan 18 Agustus 1945 (pengesahan final)."
+    },
+    {
+        topic: "Hari Lahir Pancasila",
+        stimulus: "<strong>Kasus 2 (Perdebatan Hari Lahir Pancasila):</strong> Pemerintah melalui Keputusan Presiden Nomor 24 Tahun 2016 menetapkan tanggal 1 Juni sebagai Hari Lahir Pancasila.",
+        question: "Bukti sejarah utama yang mendukung penetapan bahwa Pancasila lahir pada tanggal 1 Juni 1945 adalah...",
+        options: [
+            "Pidato Ir. Soekarno di hadapan sidang BPUPKI yang secara sistematis menguraikan lima dasar negara dan menamainya Pancasila",
+            "Pembentukan Panitia Persiapan Kemerdekaan Indonesia (PPKI) oleh pemerintah Jepang",
+            "Penandatanganan naskah Piagam Jakarta di rumah kediaman Ir. Soekarno",
+            "Pengibaran bendera Merah Putih pertama kali di Jalan Pegangsaan Timur 56"
+        ],
+        answer: 0,
+        explanation: "Bukti autentik kelahiran istilah dan konsep sistematis lima sila Pancasila adalah pidato Ir. Soekarno pada sidang BPUPKI tanggal 1 Juni 1945."
+    },
+    {
+        topic: "Hari Lahir Pancasila",
+        stimulus: "<strong>Kasus 2 (Perdebatan Hari Lahir Pancasila):</strong> Setiap tanggal 1 Juni, sekolah-sekolah dan instansi pemerintah menyelenggarakan upacara bendera serta berbagai kegiatan edukatif untuk memperingati Hari Lahir Pancasila.",
+        question: "Tujuan utama bangsa Indonesia memperingati Hari Lahir Pancasila setiap tahun adalah...",
+        options: [
+            "Mengenang jasa para pendiri bangsa serta meneguhkan komitmen mengamalkan nilai Pancasila dalam kehidupan sehari-hari",
+            "Sekadar menikmati hari libur nasional tanpa perlu memahami sejarah perjuangan bangsa",
+            "Membanding-bandingkan tokoh mana yang paling berjasa di antara anggota BPUPKI",
+            "Mengganti sistem pemerintahan Indonesia sesuai perkembangan zaman modern"
+        ],
+        answer: 0,
+        explanation: "Peringatan Hari Lahir Pancasila bertujuan menjaga ingatan kolektif bangsa atas perjuangan para pendiri negara dan memperkuat pengamalan nilai-nilai Pancasila."
+    },
+
+    // BAB 3: NORMA DAN ATURAN DALAM KEHIDUPAN BERMASYARAKAT (Indikator 25 - 45)
+    {
+        topic: "Macam-Macam Norma",
+        stimulus: "<strong>Kasus 3 (Menyontek):</strong> Saat pelaksanaan asesmen sumatif tengah semester, Doni diam-diam membuka catatan kecil di bawah meja karena semalam ia asyik bermain gim dan tidak belajar.",
+        question: "Norma utama yang dilanggar oleh Doni melalui perilaku tidak jujur saat ulangan tersebut adalah...",
+        options: [
+            "Norma kesusilaan dan norma agama, karena kejujuran bersumber dari hati nurani serta perintah Tuhan",
+            "Norma hukum pidana yang diancam dengan hukuman penjara seumur hidup",
+            "Norma kesopanan karena Doni tidak meminta izin terlebih dahulu kepada teman sebangkunya",
+            "Norma adat istiadat daerah yang melarang penggunaan kertas saat ujian"
+        ],
+        answer: 0,
+        explanation: "Perbuatan menyontek melanggar norma kesusilaan (hati nurani memerintahkan untuk jujur) dan norma agama (ajaran agama melarang kecurangan/ketidakjujuran)."
+    },
+    {
+        topic: "Penerapan Norma",
+        stimulus: "<strong>Kasus 3 (Menyontek):</strong> Ketika ditegur temannya karena menyontek, Doni beralasan: <em>'Tidak apa-apa menyontek sekali-kali, yang penting nilai rapor saya bagus agar orang tua senang.'</em>",
+        question: "Argumen yang paling logis dan tepat untuk membantah alasan pelanggaran norma yang disampaikan Doni adalah...",
+        options: [
+            "Nilai tinggi hasil kecurangan bersifat semu, merusak integritas diri, serta mengkhianati kepercayaan orang tua",
+            "Menyontek boleh dilakukan asalkan tidak ketahuan oleh guru pengawas ruang ujian",
+            "Nilai rapor tidak penting sehingga siswa tidak perlu belajar sama sekali",
+            "Orang tua pasti akan lebih bangga jika anaknya pandai menyembunyikan catatan"
+        ],
+        answer: 0,
+        explanation: "Tujuan pendidikan bukan sekadar angka di rapor, melainkan pembentukan karakter jujur dan pemahaman ilmu. Nilai dari kecurangan tidak mencerminkan kemampuan sebenarnya."
+    },
+    {
+        topic: "Penerapan Norma",
+        stimulus: "<strong>Kasus 3 (Menyontek):</strong> Saat ulangan berlangsung, kamu melihat teman sebangkumu berusaha melirik lembar jawabanmu dan meminta contekan dengan isyarat tangan.",
+        question: "Tindakan terbaik dan paling bijak yang seharusnya kamu lakukan dalam situasi tersebut adalah...",
+        options: [
+            "Menutup lembar jawaban dengan sopan dan menolak memberi contekan, lalu menasihatinya setelah ujian selesai",
+            "Berteriak keras di tengah ruang ujian agar seluruh kelas tahu bahwa ia curang",
+            "Memberikan jawaban yang salah secara sengaja agar ia mendapat nilai jelek",
+            "Membiarkannya menyalin seluruh jawabanmu atas dasar solidaritas pertemanan"
+        ],
+        answer: 0,
+        explanation: "Menolak memberi contekan secara tenang menjaga ketertiban ujian sekaligus menolak kerja sama dalam pelanggaran norma, sementara menasihati setelah ujian menjaga hubungan baik."
+    },
+    {
+        topic: "Klasifikasi Norma",
+        stimulus: "<strong>Tabel Kejadian dan Akibat Pelanggaran Norma:</strong><table><tr><th>No</th><th>Kejadian</th><th>Akibat / Sanksi yang Diterima</th></tr><tr><td>1</td><td>Berbicara kasar kepada orang tua</td><td>Dicemooh tetangga dan dianggap tidak beradab</td></tr><tr><td>2</td><td>Mengambil uang kembalian milik teman</td><td>Merasa gelisah, bersalah, dan menyesal terus-menerus</td></tr><tr><td>3</td><td>Menerobos lampu merah di jalan raya</td><td>Ditilang polisi lalu lintas dan membayar denda</td></tr></table>",
+        question: "Klasifikasi jenis norma yang dilanggar secara berurutan pada kejadian nomor 1, 2, dan 3 dalam tabel tersebut adalah...",
+        options: [
+            "Norma kesopanan, norma kesusilaan, dan norma hukum",
+            "Norma hukum, norma agama, dan norma kesopanan",
+            "Norma kesusilaan, norma hukum, dan norma agama",
+            "Norma agama, norma kesopanan, dan norma kesusilaan"
+        ],
+        answer: 0,
+        explanation: "(1) Berbicara kasar melanggar norma kesopanan (sanksi celaan sosial); (2) Mengambil hak teman melanggar norma kesusilaan (sanksi penyesalan hati nurani); (3) Menerobos lampu merah melanggar norma hukum (sanksi tilang/denda)."
+    },
+    {
+        topic: "Sanksi Norma",
+        stimulus: "<strong>Tabel Kejadian dan Akibat:</strong> Setiap norma memiliki daya ikat dan jenis sanksi yang berbeda bagi pelanggarnya agar ketertiban masyarakat tetap terjaga.",
+        question: "Perbedaan mendasar antara sanksi norma hukum dengan sanksi norma kesopanan terletak pada...",
+        options: [
+            "Sanksi norma hukum bersifat tegas, memaksa, dan dijatuhkan oleh aparat negara, sedangkan norma kesopanan berupa celaan atau pengucilan dari masyarakat",
+            "Sanksi norma hukum hanya berlaku di lingkungan sekolah, sedangkan norma kesopanan berlaku di pengadilan",
+            "Sanksi norma kesopanan berupa denda uang, sedangkan norma hukum berupa rasa malu saja",
+            "Norma hukum tidak memiliki sanksi tertulis, sedangkan norma kesopanan memiliki kitab undang-undang"
+        ],
+        answer: 0,
+        explanation: "Norma hukum memiliki sanksi tegas dan memaksa (penjara/denda) yang ditegakkan aparat resmi negara, sedangkan sanksi norma kesopanan bersifat sosial dari lingkungan masyarakat."
+    },
+    {
+        topic: "Sanksi Norma",
+        stimulus: "<strong>Tabel Kejadian dan Akibat:</strong> Seseorang yang berbohong kepada sahabatnya mungkin tidak dipenjara atau didenda, namun batinnya merasa tidak tenang.",
+        question: "Sumber utama munculnya sanksi pada pelanggaran norma kesusilaan berasal dari...",
+        options: [
+            "Hati nurani manusia itu sendiri yang menimbulkan rasa bersalah, malu, dan penyesalan",
+            "Putusan hakim di pengadilan negeri setempat",
+            "Teguran tertulis dari ketua RT dan RW di lingkungan tempat tinggal",
+            "Peraturan tata tertib yang ditempel di papan pengumuman sekolah"
+        ],
+        answer: 0,
+        explanation: "Norma kesusilaan bersumber dari hati nurani manusia, sehingga sanksinya pun datang dari dalam diri sendiri berupa rasa bersalah dan penyesalan."
+    },
+    {
+        topic: "Norma Hukum",
+        stimulus: "<strong>Teks Pelajar Tanpa SIM dan Helm:</strong> Ardi, seorang siswa kelas 7 SMP berusia 13 tahun, mengendarai sepeda motor di jalan raya tanpa memakai helm dan belum memiliki Surat Izin Mengemudi (SIM). Di persimpangan jalan, ia dihentikan oleh petugas kepolisian.",
+        question: "Norma yang dilanggar oleh Ardi beserta pihak yang berwenang memberikan sanksi berdasarkan peristiwa tersebut adalah...",
+        options: [
+            "Norma hukum (UU Lalu Lintas), dan sanksinya diberikan oleh aparat penegak hukum (Polisi/Pengadilan)",
+            "Norma kesopanan, dan sanksinya diberikan oleh ketua OSIS di sekolahnya",
+            "Norma kesusilaan, dan sanksinya hanya berupa rasa penyesalan tanpa tindakan petugas",
+            "Norma agama, dan sanksinya diberikan oleh tokoh masyarakat setempat"
+        ],
+        answer: 0,
+        explanation: "Berkendara tanpa SIM dan helm melanggar Undang-Undang Lalu Lintas (norma hukum), sehingga aparat kepolisian berwenang menindak dan memberikan sanksi tilang sesuai hukum."
+    },
+    {
+        topic: "Tanggung Jawab Norma",
+        stimulus: "<strong>Teks Pelajar Tanpa SIM dan Helm:</strong> Dalam kasus pelajar SMP yang belum cukup umur namun sudah mengendarai sepeda motor ke jalan raya, sering kali kendaraan tersebut adalah milik orang tuanya sendiri.",
+        question: "Penilaian yang paling tepat terhadap tanggung jawab orang tua atas pelanggaran lalu lintas yang dilakukan anak di bawah umur adalah...",
+        options: [
+            "Orang tua turut bertanggung jawab karena memfasilitasi atau membiarkan anak yang belum memenuhi syarat hukum mengendarai kendaraan bermotor",
+            "Orang tua tidak bersalah sama sekali karena anak SMP sudah dianggap dewasa secara hukum",
+            "Orang tua berhak memarahi polisi karena anaknya hanya berkendara di sekitar jalan raya",
+            "Orang tua sebaiknya membelikan motor yang lebih besar agar anak lebih mahir berkendara"
+        ],
+        answer: 0,
+        explanation: "Anak usia SMP (12-15 tahun) belum memenuhi syarat usia minimum memiliki SIM (17 tahun). Orang tua wajib mengawasi dan tidak mengizinkan anak mengendarai motor demi keselamatan."
+    },
+    {
+        topic: "Solusi Pelanggaran Norma",
+        stimulus: "<strong>Teks Pelajar Tanpa SIM dan Helm:</strong> Banyak siswa SMP beralasan terpaksa membawa motor sendiri karena jarak rumah ke sekolah cukup jauh dan orang tua mereka sibuk bekerja di pagi hari.",
+        question: "Solusi yang paling tepat dan sesuai aturan hukum untuk mengatasi permasalahan transportasi siswa SMP tersebut adalah...",
+        options: [
+            "Menggunakan angkutan umum, bersepeda, atau bekerja sama dengan orang tua lain untuk layanan antar-jemput bersama",
+            "Tetap mengendarai motor sendiri asalkan melewati jalan-jalan kecil agar tidak bertemu polisi",
+            "Meminta pihak sekolah membuatkan SIM khusus bagi pelajar SMP",
+            "Berangkat sekolah lebih siang setelah petugas kepolisian selesai bertugas di persimpangan"
+        ],
+        answer: 0,
+        explanation: "Memanfaatkan transportasi umum, sepeda, atau antar-jemput bersama (<em>carpool</em>) adalah solusi aman dan patuh hukum bagi pelajar yang belum cukup umur memiliki SIM."
+    },
+    {
+        topic: "Norma di Dunia Digital",
+        stimulus: "<strong>Kasus 4 (Perundungan di Media Sosial):</strong> Di sebuah grup media sosial, sekelompok siswa mengunggah foto teman sekelasnya yang sedang terjatuh, lalu menuliskan komentar-komentar penghinaan yang merendahkan martabat temannya tersebut.",
+        question: "Norma yang dilanggar dalam perilaku perundungan siber (<em>cyberbullying</em>) di media sosial tersebut adalah...",
+        options: [
+            "Norma kesusilaan, norma kesopanan, dan norma hukum (UU ITE) karena mencemarkan nama baik dan merendahkan martabat orang lain",
+            "Hanya norma adat istiadat karena media sosial merupakan ruang bebas tanpa aturan",
+            "Tidak ada norma yang dilanggar karena peristiwa tersebut terjadi di dunia maya, bukan tatap muka",
+            "Hanya norma kesehatan karena membuat mata lelah menatap layar ponsel"
+        ],
+        answer: 0,
+        explanation: "Perundungan di media sosial melanggar etika kesopanan, hati nurani (kesusilaan), sekaligus melanggar norma hukum (UU Informasi dan Transaksi Elektronik)."
+    },
+    {
+        topic: "Norma di Dunia Digital",
+        stimulus: "<strong>Kasus 4 (Perundungan di Media Sosial):</strong> Melihat unggahan ejekan terhadap temannya itu, Fajar ikut menekan tombol bagikan (<em>repost/share</em>) ke grup kelas lain dengan alasan sekadar bercanda.",
+        question: "Dampak negatif dari perbuatan Fajar yang membagikan ulang unggahan perundungan tersebut adalah...",
+        options: [
+            "Memperluas penyebaran penghinaan, memperparah tekanan psikologis korban, dan menjadikan Fajar turut terlibat sebagai pelaku",
+            "Membantu korban agar menjadi terkenal di seluruh sekolah",
+            "Menghentikan tindakan perundungan karena orang lain akan ikut membela korban",
+            "Menghapus jejak digital unggahan pertama secara otomatis"
+        ],
+        answer: 0,
+        explanation: "Membagikan ulang konten perundungan memperluas jangkauan penghinaan, memperdalam luka batin korban, serta membuat penyebar ulang ikut bertanggung jawab secara moral maupun hukum."
+    },
+    {
+        topic: "Perbaikan Pelanggaran Norma",
+        stimulus: "<strong>Kasus 4 (Perundungan di Media Sosial):</strong> Setelah mendapat bimbingan dari guru BK, Fajar menyadari bahwa ikut menyebarkan unggahan ejekan di media sosial adalah kesalahan besar.",
+        question: "Langkah paling tepat dan bertanggung jawab yang harus segera dilakukan Fajar untuk memperbaiki keadaan adalah...",
+        options: [
+            "Segera menghapus unggahan yang dibagikan, meminta maaf secara tulus kepada korban, dan mengimbau teman lain menghentikan ejekan",
+            "Menghapus akun media sosialnya secara diam-diam tanpa pernah menemui korban",
+            "Menyalahkan teman pertama yang membuat unggahan agar dirinya terbebas dari hukuman",
+            "Berpura-pura lupa bahwa peristiwa perundungan tersebut pernah terjadi"
+        ],
+        answer: 0,
+        explanation: "Tanggung jawab atas kesalahan di ruang digital dilakukan dengan menghentikan dampak (menghapus unggahan), mengakui kesalahan dengan meminta maaf kepada korban, serta memperbaiki suasana."
+    },
+    {
+        topic: "Aturan di Masyarakat",
+        stimulus: "<strong>Teks Ronda dan Kerja Bakti:</strong> Warga Perumahan Griya Asri menyepakati aturan lingkungan bahwa setiap kepala keluarga mendapat giliran ronda malam seminggu sekali dan mengikuti kerja bakti membersihkan saluran air setiap hari Minggu pertama.",
+        question: "Fungsi utama dari adanya kesepakatan dan aturan di lingkungan masyarakat seperti pada teks tersebut adalah...",
+        options: [
+            "Menciptakan keamanan, ketertiban, kebersihan lingkungan, serta mempererat kerukunan antarwarga",
+            "Membatasi kebebasan warga agar tidak bisa beristirahat di akhir pekan",
+            "Memberikan kekuasaan penuh kepada ketua RT untuk menghukum warga sesuka hati",
+            "Menggantikan peran kepolisian dan dinas kebersihan kota sepenuhnya"
+        ],
+        answer: 0,
+        explanation: "Kesepakatan bersama warga berfungsi mewujudkan ketertiban, keamanan, dan kenyamanan bersama melalui pembagian tanggung jawab yang adil."
+    },
+    {
+        topic: "Aturan di Masyarakat",
+        stimulus: "<strong>Teks Ronda dan Kerja Bakti:</strong> Dalam kesepakatan warga RT 04, warga yang berhalangan hadir ronda malam tanpa alasan yang jelas dikenakan kewajiban mengganti jadwal atau membayar iuran kas keamanan lingkungan.",
+        question: "Jenis sanksi atas pelanggaran kesepakatan warga yang tercantum dalam teks tersebut termasuk kategori...",
+        options: [
+            "Sanksi sosial dan sanksi administratif/kesepakatan komunitas yang bersifat mendidik demi tanggung jawab bersama",
+            "Sanksi pidana kurungan penjara yang diputuskan oleh Mahkamah Agung",
+            "Sanksi pencabutan status kewarganegaraan Indonesia",
+            "Sanksi dosa yang hanya berlaku setelah meninggal dunia"
+        ],
+        answer: 0,
+        explanation: "Aturan lingkungan RT/RW merupakan kesepakatan komunitas yang sanksinya bersifat sosial atau administratif lokal (seperti penggantian jadwal atau iuran kas) untuk menegakkan keadilan warga."
+    },
+    {
+        topic: "Aturan di Masyarakat",
+        stimulus: "<strong>Teks Ronda dan Kerja Bakti:</strong> Pak Budi sudah tiga kali berturut-turut tidak hadir dalam jadwal ronda malam maupun kerja bakti. Beberapa warga mulai kesal dan mengusulkan agar keluarga Pak Budi dikucilkan.",
+        question: "Penyelesaian paling bijak yang seharusnya dilakukan pengurus RT dalam menyikapi pelanggaran kesepakatan warga tersebut adalah...",
+        options: [
+            "Mendatangi Pak Budi secara kekeluargaan untuk menanyakan kendalanya serta mencari solusi jadwal yang disepakati bersama",
+            "Langsung mengucilkan keluarga Pak Budi dari seluruh kegiatan sosial warga",
+            "Mengumumkan kesalahan Pak Budi melalui pengeras suara masjid agar ia merasa malu",
+            "Membebaskan Pak Budi dari semua aturan tanpa perlu meminta penjelasan apa pun"
+        ],
+        answer: 0,
+        explanation: "Pendekatan dialogis dan kekeluargaan memungkinkan pengurus RT mengetahui alasan sebenarnya (misalnya sakit atau tugas malam) sehingga solusi yang adil dapat ditemukan tanpa merusak kerukunan."
+    },
+    {
+        topic: "Kepatuhan Tata Tertib",
+        stimulus: "<strong>Tabel Hasil Survei Kepatuhan Tata Tertib SMP Harapan (300 Siswa):</strong><table><tr><th>Jenis Tata Tertib</th><th>Tingkat Kepatuhan</th><th>Tingkat Pelanggaran</th></tr><tr><td>Memakai seragam sesuai jadwal</td><td>92%</td><td>8%</td></tr><tr><td>Datang ke sekolah tepat waktu</td><td>85%</td><td>15%</td></tr><tr><td>Membuang sampah pada tempatnya</td><td>54%</td><td>46%</td></tr><tr><td>Menjaga ketenangan di perpustakaan</td><td>88%</td><td>12%</td></tr></table>",
+        question: "Berdasarkan data survei pada tabel di atas, program sekolah yang paling mendesak untuk diprioritaskan adalah...",
+        options: [
+            "Program budaya bersih, penyediaan tempat sampah terpilah, dan kampanye kepedulian lingkungan sekolah",
+            "Program razia kelengkapan atribut seragam setiap pagi di gerbang sekolah",
+            "Program penambahan jam buka perpustakaan pada hari libur",
+            "Program pembangunan tempat parkir sepeda yang lebih luas"
+        ],
+        answer: 0,
+        explanation: "Data menunjukkan pelanggaran tertinggi (46%) terjadi pada ketertiban membuang sampah pada tempatnya, sehingga program kebersihan lingkungan menjadi prioritas utama."
+    },
+    {
+        topic: "Kepatuhan Tata Tertib",
+        stimulus: "<strong>Tabel Hasil Survei Kepatuhan Tata Tertib SMP Harapan:</strong> (Mengacu pada data tabel survei pada soal sebelumnya)",
+        question: "Kesimpulan informasi yang paling akurat berdasarkan data kepatuhan tata tertib di SMP Harapan tersebut adalah...",
+        options: [
+            "Kepatuhan siswa pada aturan berpakaian dan ketenangan belajar sudah sangat baik, namun kesadaran menjaga kebersihan lingkungan masih rendah",
+            "Seluruh siswa SMP Harapan tidak pernah melanggar aturan kedisiplinan waktu",
+            "Lebih dari separuh siswa di SMP Harapan sering terlambat datang ke sekolah",
+            "Aturan mengenai seragam sekolah merupakan aturan yang paling sering dilanggar siswa"
+        ],
+        answer: 0,
+        explanation: "Kepatuhan seragam (92%) dan perpustakaan (88%) tergolong tinggi, sedangkan kepatuhan membuang sampah (54%) hampir berimbang dengan tingkat pelanggarannya (46%)."
+    },
+    {
+        topic: "Kepatuhan Tata Tertib",
+        stimulus: "<strong>Tabel Hasil Survei Kepatuhan Tata Tertib:</strong> Kepatuhan terhadap tata tertib sekolah merupakan bagian dari pembiasaan mematuhi norma hukum dan sosial sejak dini.",
+        question: "Dampak negatif yang akan timbul apabila tingkat kepatuhan siswa terhadap tata tertib sekolah rendah adalah...",
+        options: [
+            "Suasana belajar menjadi tidak kondusif, hak belajar siswa lain terganggu, dan lingkungan sekolah menjadi tidak nyaman",
+            "Siswa menjadi lebih kreatif karena bebas melakukan apa saja di lingkungan sekolah",
+            "Guru tidak perlu lagi memberikan penilaian sikap dalam rapor siswa",
+            "Sekolah akan mendapatkan penghargaan sebagai sekolah paling demokratis"
+        ],
+        answer: 0,
+        explanation: "Tata tertib dibuat untuk melindungi hak setiap warga sekolah. Jika dilanggar, ketertiban rusak dan proses pembelajaran terganggu."
+    },
+    {
+        topic: "Integritas & Kejujuran",
+        stimulus: "<strong>Kasus 5 (Dompet yang Ditemukan):</strong> Saat berjalan pulang dari sekolah, Galih menemukan sebuah dompet di trotoar jalan yang berisi kartu identitas (KTP), kartu pelajar, dan sejumlah uang tunai.",
+        question: "Apabila Galih mengambil uang di dalam dompet tersebut untuk kepentingan pribadinya dan membuang dompetnya, maka Galih telah melanggar...",
+        options: [
+            "Norma agama, norma kesusilaan, dan norma hukum karena mengambil barang yang bukan haknya",
+            "Hanya norma kesopanan karena ia tidak menyapa pemilik dompet",
+            "Tidak melanggar norma apa pun karena barang ditemukan di jalan umum",
+            "Hanya aturan lalu lintas karena ia berhenti di trotoar jalan"
+        ],
+        answer: 0,
+        explanation: "Mengambil barang temuan yang jelas pemiliknya untuk dimiliki sendiri merupakan perbuatan tidak jujur dan melanggar hukum (penggelapan barang temuan), agama, serta hati nurani."
+    },
+    {
+        topic: "Integritas & Kejujuran",
+        stimulus: "<strong>Kasus 5 (Dompet yang Ditemukan):</strong> Galih memutuskan untuk menyerahkan dompet temuan tersebut ke pos polisi terdekat atau menghubungi pemiliknya sesuai alamat pada kartu identitas.",
+        question: "Alasan paling kuat dan mendasar bagi seseorang untuk tetap bersikap jujur dan mengembalikan barang temuan meskipun tidak ada orang lain yang melihat adalah...",
+        options: [
+            "Keyakinan bahwa Tuhan Maha Mengetahui serta panggilan hati nurani untuk menjaga integritas dan membantu sesama yang sedang kesulitan",
+            "Harapan agar diberikan imbalan uang dalam jumlah besar oleh pemilik dompet",
+            "Keinginan agar fotonya diunggah ke media sosial sebagai siswa teladan",
+            "Rasa takut karena khawatir di jalan tersebut terpasang kamera pengawas tersembunyi"
+        ],
+        answer: 0,
+        explanation: "Kejujuran sejati (integritas) bersumber dari kesadaran internal akan pengawasan Tuhan dan hati nurani, bukan karena mengharap pujian atau takut diawasi manusia."
+    },
+    {
+        topic: "Integritas & Kejujuran",
+        stimulus: "<strong>Kasus 5 (Dompet yang Ditemukan):</strong> Ketika Galih menemukan dompet tersebut, teman jalannya membujuk: <em>'Ayo kita bagi dua saja uangnya untuk jajan bakso, tidak ada yang tahu kok!'</em>",
+        question: "Cara yang paling tepat bagi Galih untuk menghadapi tekanan teman yang mengajak melanggar norma tersebut adalah...",
+        options: [
+            "Menolak ajakan tersebut dengan tegas namun sopan serta mengingatkan bahwa uang itu adalah hak orang lain yang mungkin sangat membutuhkannya",
+            "Menuruti ajakan temannya agar tidak dianggap sok suci dan tetap memiliki banyak teman",
+            "Mengambil setengah uangnya saja lalu mengembalikan dompet dengan sisa uang yang ada",
+            "Memarahi temannya dengan kata-kata kasar dan memutuskan hubungan pertemanan selamanya"
+        ],
+        answer: 0,
+        explanation: "Menghadapi tekanan teman sebaya (<em>peer pressure</em>) membutuhkan ketegasan prinsip (<em>assertive</em>) dengan cara yang santun dan mengajak teman memahami empati kepada pemilik barang."
+    },
+
+    // SOAL PENGAYAAN & PENDALAMAN KOMPETENSI (Nomor 46 - 50 sesuai Kisi-Kisi)
+    {
+        topic: "Sejarah Kelahiran Pancasila",
+        stimulus: "<strong>Pendalaman Sidang BPUPKI:</strong> Pada tanggal 29 Mei hingga 1 Juni 1945, para tokoh bangsa berpidato menyampaikan gagasan tentang dasar negara dalam suasana penuh semangat kebangsaan meski berada di bawah pengawasan pemerintah militer Jepang.",
+        question: "Nilai keteladanan utama yang dapat dipetik pelajar SMP dari keberanian para tokoh bangsa dalam sidang BPUPKI adalah...",
+        options: [
+            "Berani menyampaikan gagasan demi kemajuan bangsa dengan cara yang santun, terpelajar, dan bertanggung jawab",
+            "Berani menentang semua aturan sekolah tanpa alasan yang jelas",
+            "Mengutamakan kepentingan daerah asal di atas kepentingan nasional",
+            "Menolak bekerja sama dengan siapa pun yang memiliki latar belakang berbeda"
+        ],
+        answer: 0,
+        explanation: "Para tokoh BPUPKI menunjukkan keberanian intelektual dan cinta tanah air yang diwujudkan melalui gagasan konstruktif bagi masa depan bangsa."
+    },
+    {
+        topic: "Pancasila sebagai Dasar Negara",
+        stimulus: "<strong>Implementasi Nilai Pancasila:</strong> Di sekolah, siswa berasal dari beragam suku, agama, dan tingkat ekonomi yang berbeda-beda.",
+        question: "Perilaku berikut ini yang merupakan pengamalan Sila Kedua Pancasila (Kemanusiaan yang Adil dan Beradab) di lingkungan sekolah adalah...",
+        options: [
+            "Menjenguk teman sekelas yang sedang sakit dan tidak membeda-bedakan teman berdasarkan status ekonomi",
+            "Melaksanakan ibadah sesuai agama dan kepercayaan masing-masing di musala sekolah",
+            "Mengikuti upacara bendera setiap hari Senin dengan khidmat",
+            "Menyisihkan uang jajan untuk menabung di koperasi siswa"
+        ],
+        answer: 0,
+        explanation: "Menjenguk teman yang sakit dan bersikap adil tanpa diskriminasi mencerminkan kepedulian dan penghormatan terhadap martabat sesama manusia (Sila ke-2)."
+    },
+    {
+        topic: "Semangat Musyawarah",
+        stimulus: "<strong>Musyawarah Mufakat vs Voting:</strong> Dalam budaya demokrasi Pancasila, pengambilan keputusan bersama selalu diutamakan melalui musyawarah untuk mencapai mufakat.",
+        question: "Apabila dalam musyawarah kelas telah diupayakan diskusi secara maksimal namun kata mufakat belum juga tercapai, langkah selanjutnya yang sesuai dengan aturan demokrasi adalah...",
+        options: [
+            "Mengambil keputusan berdasarkan suara terbanyak (<em>voting</em>) yang hasilnya wajib dihormati oleh seluruh peserta",
+            "Membatalkan seluruh rencana kegiatan kelas selamanya",
+            "Menyerahkan keputusan sepenuhnya kepada siswa yang paling vokal berbicara",
+            "Mengulangi rapat setiap hari tanpa batas waktu yang jelas"
+        ],
+        answer: 0,
+        explanation: "Dalam demokrasi Pancasila, apabila musyawarah mufakat benar-benar tidak tercapai setelah diupayakan sungguh-sungguh, keputusan dapat diambil melalui suara terbanyak (<em>voting</em>) secara sportif."
+    },
+    {
+        topic: "Norma dan Keadilan",
+        stimulus: "<strong>Hubungan Norma dan Keadilan:</strong> Dalam kehidupan bermasyarakat, norma tidak hanya berfungsi melarang perbuatan buruk, tetapi juga melindungi hak setiap warga negara agar memperoleh perlakuan yang adil.",
+        question: "Hubungan antara kepatuhan terhadap norma dengan terwujudnya keadilan dalam masyarakat adalah...",
+        options: [
+            "Kepatuhan setiap warga terhadap norma menjamin terpenuhinya hak dan kewajiban secara seimbang sehingga keadilan terwujud",
+            "Keadilan hanya dapat terwujud apabila semua norma dihapuskan dari kehidupan masyarakat",
+            "Norma dibuat khusus untuk membatasi hak rakyat kecil sementara pejabat bebas melanggarnya",
+            "Kepatuhan terhadap norma tidak memiliki pengaruh apa pun terhadap rasa keadilan warga"
+        ],
+        answer: 0,
+        explanation: "Norma mengatur keseimbangan antara hak dan kewajiban. Ketika semua warga mematuhi norma, tidak ada pihak yang dirugikan haknya sehingga keadilan sosial terwujud."
+    },
+    {
+        topic: "Perilaku Sesuai Norma",
+        stimulus: "<strong>Penerapan Norma di Lingkungan Keluarga:</strong> Keluarga merupakan tempat pertama dan utama bagi seorang anak untuk mengenal nilai, aturan, dan kebiasaan baik sebelum terjun ke masyarakat luas.",
+        question: "Contoh perilaku seorang pelajar SMP yang mencerminkan kepatuhan terhadap norma kesopanan di lingkungan keluarga adalah...",
+        options: [
+            "Berpamitan dan mencium tangan orang tua sebelum berangkat ke sekolah serta berbicara dengan tutur kata yang santun",
+            "Membantu membersihkan kamar tidur hanya ketika dijanjikan hadiah uang saku tambahan",
+            "Menyela pembicaraan orang tua dengan nada tinggi ketika pendapatnya tidak disetujui",
+            "Pulang bermain melebihi batas waktu yang disepakati tanpa memberi kabar kepada orang tua"
+        ],
+        answer: 0,
+        explanation: "Berpamitan dan bertutur kata santun kepada orang tua merupakan praktik nyata norma kesopanan dan penghormatan dalam keluarga."
+    }
+];
+
+let currentQuestions = [];
+let userAnswers = {};
+let isSubmitted = false;
+
+// Fungsi mengacak array (Fisher-Yates Shuffle)
+function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+// Menyiapkan soal dan mengacak urutan soal beserta pilihan jawabannya
+function prepareQuizData() {
+    const shuffledQ = shuffleArray(questionBank);
+    currentQuestions = shuffledQ.map((q, index) => {
+        const indexedOptions = q.options.map((opt, idx) => ({
+            text: opt,
+            isCorrect: idx === q.answer
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        const newAnswerIndex = shuffledOptions.findIndex(o => o.isCorrect);
+
+        return {
+            id: index + 1,
+            topic: q.topic,
+            stimulus: q.stimulus,
+            question: q.question,
+            options: shuffledOptions.map(o => o.text),
+            answer: newAnswerIndex,
+            explanation: q.explanation
+        };
+    });
+    userAnswers = {};
+    isSubmitted = false;
+}
+
+// Render soal dan panel navigasi
+function renderQuiz() {
+    const quizContainer = document.getElementById('quiz-container');
+    const navGrid = document.getElementById('nav-grid');
+    quizContainer.innerHTML = '';
+    navGrid.innerHTML = '';
+
+    const letters = ['A', 'B', 'C', 'D'];
+
+    currentQuestions.forEach((q, idx) => {
+        const qNum = idx + 1;
+
+        // Buat tombol di panel samping
+        const navBtn = document.createElement('button');
+        navBtn.className = 'nav-btn';
+        navBtn.id = `nav-btn-${qNum}`;
+        navBtn.textContent = qNum;
+        navBtn.title = `Ke Soal Nomor ${qNum}`;
+        navBtn.onclick = () => {
+            document.getElementById(`q-card-${qNum}`).scrollIntoView({ behavior: 'smooth' });
+        };
+        navGrid.appendChild(navBtn);
+
+        // Buat kartu soal
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `q-card-${qNum}`;
+
+        let optionsHtml = '';
+        q.options.forEach((optText, optIdx) => {
+            optionsHtml += `
+                <label class="option-label" id="opt-label-${qNum}-${optIdx}">
+                    <input type="radio" name="q_${qNum}" value="${optIdx}" onchange="selectOption(${qNum}, ${optIdx})">
+                    <span><strong>${letters[optIdx]}.</strong> ${optText}</span>
+                </label>
+            `;
+        });
+
+        card.innerHTML = `
+            <div class="q-header">
+                <span class="q-badge">Soal No. ${qNum}</span>
+                <span class="q-topic">${q.topic}</span>
+            </div>
+            <div class="stimulus-box">${q.stimulus}</div>
+            <div class="q-text">${q.question}</div>
+            <div class="options-list">${optionsHtml}</div>
+            <div class="explanation-box" id="exp-box-${qNum}"></div>
+        `;
+
+        quizContainer.appendChild(card);
+    });
+
+    updateSidebarStats();
+}
+
+function selectOption(qNum, optIdx) {
+    if (isSubmitted) return;
+
+    userAnswers[qNum] = optIdx;
+
+    // Highlight pilihan aktif
+    for (let i = 0; i < 4; i++) {
+        const lbl = document.getElementById(`opt-label-${qNum}-${i}`);
+        if (lbl) {
+            lbl.classList.toggle('opt-selected', i === optIdx);
+        }
+    }
+
+    // Update status tombol di panel samping
+    const navBtn = document.getElementById(`nav-btn-${qNum}`);
+    if (navBtn) {
+        navBtn.classList.add('answered');
+    }
+
+    updateSidebarStats();
+}
+
+function updateSidebarStats() {
+    const total = currentQuestions.length;
+    const answeredCount = Object.keys(userAnswers).length;
+    const unansweredCount = total - answeredCount;
+
+    document.getElementById('stat-answered').textContent = answeredCount;
+    document.getElementById('stat-unanswered').textContent = unansweredCount;
+    document.getElementById('panel-progress').textContent = `${answeredCount}/${total}`;
+    document.getElementById('header-status').textContent = `Terjawab: ${answeredCount} / ${total}`;
+}
+
+function submitQuiz() {
+    if (isSubmitted) return;
+
+    const total = currentQuestions.length;
+    const answeredCount = Object.keys(userAnswers).length;
+
+    if (answeredCount < total) {
+        const confirmSubmit = confirm(`Masih ada ${total - answeredCount} soal yang belum dikerjakan. Apakah kamu yakin ingin menyelesaikan dan melihat nilai sekarang?`);
+        if (!confirmSubmit) return;
+    }
+
+    isSubmitted = true;
+    let correctCount = 0;
+    let wrongCount = 0;
+    const letters = ['A', 'B', 'C', 'D'];
+
+    currentQuestions.forEach((q, idx) => {
+        const qNum = idx + 1;
+        const userChoice = userAnswers[qNum];
+        const isCorrect = userChoice === q.answer;
+
+        const card = document.getElementById(`q-card-${qNum}`);
+        const navBtn = document.getElementById(`nav-btn-${qNum}`);
+        const expBox = document.getElementById(`exp-box-${qNum}`);
+
+        // Nonaktifkan semua radio button
+        const radios = document.querySelectorAll(`input[name="q_${qNum}"]`);
+        radios.forEach(r => r.disabled = true);
+
+        // Tandai kunci jawaban benar
+        const correctLbl = document.getElementById(`opt-label-${qNum}-${q.answer}`);
+        if (correctLbl) correctLbl.classList.add('opt-correct');
+
+        if (isCorrect) {
+            correctCount++;
+            card.classList.add('card-correct');
+            navBtn.classList.remove('answered');
+            navBtn.classList.add('correct');
+            expBox.innerHTML = `<strong>✓ Jawaban Kamu Benar (${letters[q.answer]})</strong><br>${q.explanation}`;
+        } else {
+            wrongCount++;
+            card.classList.add('card-wrong');
+            navBtn.classList.remove('answered');
+            navBtn.classList.add('wrong');
+            expBox.classList.add('wrong-exp');
+
+            if (userChoice !== undefined) {
+                const wrongLbl = document.getElementById(`opt-label-${qNum}-${userChoice}`);
+                if (wrongLbl) wrongLbl.classList.add('opt-wrong');
+                expBox.innerHTML = `<strong>✗ Jawaban Kamu Salah (Memilih ${letters[userChoice]}, Kunci Jawaban: ${letters[q.answer]})</strong><br>${q.explanation}`;
+            } else {
+                expBox.innerHTML = `<strong>✗ Tidak Dijawab (Kunci Jawaban: ${letters[q.answer]})</strong><br>${q.explanation}`;
+            }
+        }
+
+        expBox.classList.add('show');
+    });
+
+    // Hitung nilai skala 100
+    const score = Math.round((correctCount / total) * 100);
+    const emptyCount = total - answeredCount;
+
+    // Tampilkan banner nilai
+    document.getElementById('final-score').textContent = score;
+    document.getElementById('score-detail').textContent = `Benar: ${correctCount} soal | Salah: ${wrongCount - emptyCount} soal | Tidak dijawab: ${emptyCount} soal`;
+    document.getElementById('score-banner').classList.add('show');
+
+    // Update legenda dan statistik panel samping
+    document.getElementById('legend-before').style.display = 'none';
+    document.getElementById('legend-after').style.display = 'grid';
+    document.getElementById('row-wrong').style.display = 'flex';
+    document.getElementById('stat-wrong').textContent = wrongCount;
+
+    // Ganti tombol aksi
+    document.getElementById('btn-submit').style.display = 'none';
+    document.getElementById('btn-reset').style.display = 'block';
+
+    // Gulir ke atas melihat nilai
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetAndShuffle() {
+    // Kembalikan tampilan kontrol
+    document.getElementById('score-banner').classList.remove('show');
+    document.getElementById('legend-before').style.display = 'grid';
+    document.getElementById('legend-after').style.display = 'none';
+    document.getElementById('row-wrong').style.display = 'none';
+    document.getElementById('btn-submit').style.display = 'block';
+    document.getElementById('btn-reset').style.display = 'none';
+
+    // Acak ulang soal dan opsi jawaban
+    prepareQuizData();
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Inisialisasi pertama kali saat halaman dibuka
+prepareQuizData();
+renderQuiz();
+</script>
+
+</body>
+</html>
